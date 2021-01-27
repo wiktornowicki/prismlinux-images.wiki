@@ -6,15 +6,21 @@ Prism relies on the pkgsrc technology, using the high-level ``pkgin`` utility, w
 
 The entire package database can be updated (as root) with ``pkgin update``. This will download the latest package repository index (``pkg_summary.gz``).
 
+You can also update the local system repository, by running (as root) ``base-update``.
+
 ## System upgrade
 
-you can perform an almost full system upgrade (vast majority of the system will be updated by this) by running (as root) ``pkgin -y upgrade``, or decompressing the package tarballs from this repository's ``package`` directory, which will be occasionally updated. please note that the packages uploaded here are simple tarballs, which store the core components only.
+* you can perform an almost full system upgrade (vast majority of the system will be updated by this) by running (as root) ``pkgin -y upgrade``.
+
+* you can also run ``base-upgrade``, to only sync the local repository and update the core system. **NOTE: manual unlinking of the kernel source from ``linux-lts`` is required.**
 
 ## Installing packages
 
 * you can install packages either using BusyBox's ``dpkg`` and ``rpm`` utilities (be sure to add a parameter, which will ignore looking for dependencies).
 
 * you can run (as root) ``pkgin -y install <package name>``.
+
+* you can also do (as root) ``base-install <package name>``, to install a specific core package from the system repository without upgrading the full system.
 
 Prism is based on GNU libc, which will allow you to install the vast majority of programs without installing compatibility libraries.
 
